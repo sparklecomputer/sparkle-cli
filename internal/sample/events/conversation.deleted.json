@@ -1,0 +1,12 @@
+{
+  "id": "evt_sample",
+  "object": "event",
+  "type": "conversation.deleted",
+  "livemode": false,
+  "created_at": "2026-12-03T15:00:00Z",
+  "data": {
+    "id": "cnv_2kd7q1v9x4m8r2t6b3ny",
+    "object": "conversation",
+    "deleted": true
+  }
+}

@@ -1,0 +1,10 @@
+// Builds the CLI against a clone of sparkle-go beside this one, to try a change to both:
+//
+//	GOWORK=$PWD/dev.work go build ./...
+//
+// It isn't named go.work so that the released SDK stays the default.
+go 1.25.0
+
+use .
+
+replace github.com/sparklecomputer/sparkle-go => ../sparkle-go

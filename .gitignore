@@ -1,0 +1,11 @@
+.DS_Store
+.env
+/bin/
+/dist/
+/sparkle
+/sparkle.exe
+*.test
+*.out
+go.work
+go.work.sum
+dev.work.sum

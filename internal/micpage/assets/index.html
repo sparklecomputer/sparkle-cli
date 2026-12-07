@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>sparkle mic</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="page.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>sparkle mic</h1>
+      <p id="status" role="status">Connecting to the terminal…</p>
+      <p id="hint" hidden>
+        Pick the meeting's tab and turn on "Share tab audio". Use headphones, or the microphone hears
+        the meeting too.
+      </p>
+      <button id="toggle" disabled>Start</button>
+      <ol id="turns"></ol>
+      <p id="local" class="interim"></p>
+      <p id="remote" class="interim"></p>
+    </main>
+  </body>
+</html>

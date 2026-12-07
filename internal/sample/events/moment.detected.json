@@ -1,0 +1,28 @@
+{
+  "id": "evt_sample",
+  "object": "event",
+  "type": "moment.detected",
+  "livemode": false,
+  "created_at": "2026-12-03T15:00:00Z",
+  "data": {
+    "id": "mom_2kd7qb3f7j1n5r9v2y6d",
+    "object": "moment",
+    "conversation_id": "cnv_2kd7q1v9x4m8r2t6b3ny",
+    "kind": "request.do",
+    "title": "Dana · Ship the SSO fix by Friday",
+    "text": "I'll get the SSO fix out by Friday.",
+    "speaker": {
+      "key": "dana",
+      "name": "Dana"
+    },
+    "at": 23.4,
+    "confidence": 0.91,
+    "turn_ids": [
+      "t2"
+    ],
+    "settled_ms": 0,
+    "classifier": "sample",
+    "definition": null,
+    "created_at": "2026-12-03T15:00:23.377214Z"
+  }
+}

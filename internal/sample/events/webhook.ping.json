@@ -1,0 +1,8 @@
+{
+  "id": "evt_sample",
+  "object": "event",
+  "type": "webhook.ping",
+  "livemode": false,
+  "created_at": "2026-12-03T15:00:00Z",
+  "data": {}
+}

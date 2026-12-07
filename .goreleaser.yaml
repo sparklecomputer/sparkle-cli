@@ -1,0 +1,81 @@
+version: 2
+
+project_name: sparkle-cli
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - id: sparkle
+    main: ./cmd/sparkle
+    binary: sparkle
+    env:
+      - CGO_ENABLED=0
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w -X main.version={{ .Version }}
+    goos:
+      - darwin
+      - linux
+      - windows
+    goarch:
+      - amd64
+      - arm64
+
+# install.sh finds its archive by the end of the name.
+archives:
+  - id: sparkle
+    formats:
+      - tar.gz
+    name_template: >-
+      {{ .ProjectName }}_{{ .Version }}_
+      {{- title .Os }}_
+      {{- if eq .Arch "amd64" }}x86_64
+      {{- else }}{{ .Arch }}{{ end }}
+    format_overrides:
+      - goos: windows
+        formats:
+          - zip
+
+checksum:
+  name_template: checksums.txt
+
+# homebrew/cask already has a cask named sparkle.
+homebrew_casks:
+  - name: sparkle-cli
+    binaries:
+      - sparkle
+    repository:
+      owner: sparklecomputer
+      name: homebrew-tap
+      branch: main
+    homepage: "https://github.com/sparklecomputer/sparkle-cli"
+    description: "Sparkle command-line interface"
+    # The binary isn't notarized, and macOS refuses to open one still in quarantine.
+    hooks:
+      post:
+        install_steps: |
+          on_macos do
+            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/sparkle"]
+          end
+
+changelog:
+  sort: asc
+  use: github
+  format: "{{ .Message }}"
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+      - "^chore:"
+  groups:
+    - title: New Features
+      regexp: "^.*feat[:(].*$"
+      order: 0
+    - title: Bug Fixes
+      regexp: "^.*fix[:(].*$"
+      order: 1
+    - title: Others
+      order: 999

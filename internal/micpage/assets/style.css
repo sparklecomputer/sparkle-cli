@@ -1,0 +1,28 @@
+:root {
+  color-scheme: light dark;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+main {
+  max-width: 40rem;
+  margin: 3rem auto;
+  padding: 0 1rem;
+}
+
+h1 {
+  font: 600 1.25rem ui-monospace, monospace;
+}
+
+button {
+  padding: 0.5rem 1.5rem;
+  font: inherit;
+}
+
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+.interim {
+  opacity: 0.6;
+}

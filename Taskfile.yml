@@ -1,0 +1,72 @@
+version: "3"
+
+tasks:
+  default:
+    cmds:
+      - task --list
+    silent: true
+
+  build:
+    desc: Build the sparkle CLI
+    cmds:
+      - go build -ldflags "-X main.version=$(git describe --tags --always --dirty)" -o bin/sparkle ./cmd/sparkle
+
+  run:
+    desc: Run the sparkle CLI
+    cmds:
+      - go run ./cmd/sparkle {{.CLI_ARGS}}
+
+  install:
+    desc: Install the sparkle CLI to GOBIN
+    vars:
+      GOBIN:
+        sh: go env GOBIN || go env GOPATH | sed 's:$:/bin:'
+    cmds:
+      - go build -ldflags "-X main.version=$(git describe --tags --always --dirty)" -o "{{.GOBIN}}/sparkle" ./cmd/sparkle
+
+  test:
+    desc: Run the test suite
+    cmds:
+      - go test ./...
+
+  test:race:
+    desc: Run the tests with the race detector and coverage
+    cmds:
+      - go test -race -count=1 -cover ./...
+
+  coverage:
+    desc: Write a coverage profile and print the per-function summary
+    cmds:
+      - go test -cover -coverprofile=coverage.out ./...
+      - go tool cover -func=coverage.out
+
+  lint:
+    desc: Run golangci-lint
+    cmds:
+      - golangci-lint run ./...
+
+  fmt:
+    desc: Format the code with golangci-lint
+    cmds:
+      - golangci-lint fmt
+
+  tidy:
+    desc: Tidy
+    cmds:
+      - go mod tidy
+
+  spec:
+    desc: Fetch the API's current spec, or copy a local one (task spec -- path/to/v1.yaml), and test the CLI against it
+    cmds:
+      - '{{if .CLI_ARGS}}cp {{.CLI_ARGS}} openapi.yaml{{else}}curl --fail --silent --show-error --location --output openapi.yaml https://docs.sparkle.ai/openapi/v1.yaml{{end}}'
+      - task: test
+
+  release:snapshot:
+    desc: Build a local snapshot release without publishing
+    cmds:
+      - goreleaser release --snapshot --clean
+
+  release:
+    desc: Cut a release
+    cmds:
+      - goreleaser release --clean
