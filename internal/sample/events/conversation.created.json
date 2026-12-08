@@ -12,7 +12,9 @@
     "origin": "api",
     "status": "live",
     "title": "Acme renewal call",
-    "metadata": {},
+    "metadata": {
+      "lead_id": "lead_42"
+    },
     "moment_types": [],
     "moments_count": 0,
     "usage": {

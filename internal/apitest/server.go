@@ -53,8 +53,9 @@ type feed struct {
 	connections int
 }
 
-func (f *feed) add(eventType string, event []byte) {
-	f.frames = append(f.frames, fmt.Sprintf("id: %d-0\nevent: %s\ndata: %s\n\n", len(f.frames)+1, eventType, event))
+func (f *feed) add(event object) {
+	b, _ := json.Marshal(event)
+	f.frames = append(f.frames, fmt.Sprintf("id: %d-0\nevent: %s\ndata: %s\n\n", len(f.frames)+1, event["type"], b))
 }
 
 type turn struct {
@@ -179,7 +180,7 @@ func (s *Server) add(title string) string {
 	c := &conversation{title: title}
 	s.convs[id] = c
 	// Only webhooks and the organization's stream hear of a new conversation.
-	s.events.add("conversation.created", s.event("conversation.created", c.resource(id)))
+	s.events.add(s.event("conversation.created", c.resource(id)))
 	s.changed.Broadcast()
 	return id
 }
@@ -277,19 +278,24 @@ func (s *Server) finish(id, reason string) {
 	})
 }
 
-func (s *Server) event(eventType string, data object) []byte {
+func (s *Server) event(eventType string, data object) object {
 	s.ids++
-	b, _ := json.Marshal(object{
+	return object{
 		"id": fmt.Sprintf("evt_%d", s.ids), "object": "event", "type": eventType, "livemode": false,
 		"created_at": "2026-12-03T15:00:00Z", "data": data,
-	})
-	return b
+	}
 }
 
 func (s *Server) emit(c *conversation, eventType string, data object) {
 	event := s.event(eventType, data)
-	c.events.add(eventType, event)
-	s.events.add(eventType, event)
+	c.events.add(event)
+	if eventType == "moment.detected" {
+		// Only webhooks and the organization's stream say which call a moment is from.
+		data["conversation"] = object{
+			"title": c.title, "metadata": object{}, "url": fmt.Sprintf("https://app.sparkle.ai/conversations/%s", data["conversation_id"]),
+		}
+	}
+	s.events.add(event)
 	s.changed.Broadcast()
 }
 

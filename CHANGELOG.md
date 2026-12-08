@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0
+
+- `trigger moment.detected` sends the call's title, metadata and link to the dashboard in
+  `data.conversation`, as webhooks do, and the sample conversations have metadata too
+
 ## 0.1.0
 
 The first version:

@@ -102,7 +102,9 @@ one is sent all the same. After a dropped connection, `listen` picks up where it
 events were missed that Sparkle no longer holds. It can miss events without knowing, as in a long outage.
 
 `play`, `chat` and `mic` take `--forward-to` too, to forward only the conversation they start. They send
-`moment.detected` and `conversation.ended`.
+`moment.detected` and `conversation.ended`, with less about the call than a webhook: `moment.detected` has
+no `data.conversation`, and the metadata in `conversation.ended` is empty. To get those on localhost, use
+`listen`, or `trigger` for a sample.
 
 ## Test custom moments in CI
 

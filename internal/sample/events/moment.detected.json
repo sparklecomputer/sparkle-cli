@@ -23,6 +23,13 @@
     "settled_ms": 0,
     "classifier": "sample",
     "definition": null,
-    "created_at": "2026-12-03T15:00:23.377214Z"
+    "created_at": "2026-12-03T15:00:23.377214Z",
+    "conversation": {
+      "title": "Acme renewal call",
+      "metadata": {
+        "lead_id": "lead_42"
+      },
+      "url": "https://app.sparkle.ai/conversations/cnv_2kd7q1v9x4m8r2t6b3ny?organization=org_2kd5m0d2y6b0k4n8r1gc"
+    }
   }
 }

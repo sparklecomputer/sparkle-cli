@@ -476,6 +476,10 @@ func TestListen(t *testing.T) {
 			t.Errorf("forwarded %s", body)
 		}
 	}
+	call := `"conversation":{"metadata":{},"title":"Standard input","url":"https://app.sparkle.ai/conversations/cnv_1"}`
+	if len(received) != 3 || !strings.Contains(received[1], call) {
+		t.Errorf("forwarded %v, with no %s in the moment", received, call)
+	}
 	for _, want := range []string{"Too many listeners: the organization already has 25", "Some events were missed"} {
 		if !strings.Contains(s.err.String(), want) {
 			t.Errorf("said no %q in %s", want, s.err.String())
